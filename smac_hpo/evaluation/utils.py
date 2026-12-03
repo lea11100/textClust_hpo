@@ -56,6 +56,10 @@ NEW_DATASETS = [ "Arabic_7", "Arabic_Twitter", "CrisisLexT6", "CrisisLexT7", "Cr
                  "HumAID", "KBP", "MAVEN", "Mix_Data", "Semantic5-T", "Semantic10-T", "Semantic40-T"]
 COMBINED_DATASETS = [ "NT", "NTS", "NTSO-T" ]
 ALL_DATASETS = OLD_DATASETS + NEW_DATASETS + COMBINED_DATASETS
+
+LLM_DATASETS = [ "Semantic5-T", "Semantic10-T", "Semantic40-T", "Arabic_7", "Arabic_Twitter", "Event2018" ]
+HUMAN_DATASETS = [ d for d in ALL_DATASETS if d not in LLM_DATASETS]
+NEW_HUMAN_DATASETS = [ d for d in NEW_DATASETS if d not in LLM_DATASETS]
     
 NUM_SEEDS = range(1, 11)
 NUM_REPS = int(scipy.special.binom(10, 2))
