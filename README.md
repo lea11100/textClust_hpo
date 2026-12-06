@@ -72,8 +72,7 @@ the repository root.
 
 ### Data
 
-The datasets are not included in this repository. They are available from the
-University of Paderborn Sciebo share:
+The datasets are not included in this repository. We plan to upload the data to Zenodo as soon as the paper got accepted. They are currently available from the University of Paderborn Sciebo share:
 
 - Web: https://uni-paderborn.sciebo.de/s/LkxwYPFtiRkTBC6
 
