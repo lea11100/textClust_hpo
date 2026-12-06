@@ -1,26 +1,44 @@
 \begin{table}
-\caption{Best trade-off configurations per algorithm. '-' indicates that a hyperparameter is not applicable. 'ST' and 'ML' stand for sentence-transformers/all-MiniLM-L6-v2~\cite{sentence_transformers_minilm} and minishlab/potion-base-4M~\cite{minishlab2024model2vec}, respectively}
+\caption{Best AMI, throughput, and trade-off configurations per algorithm. '-' indicates that a hyperparameter is not applicable. 'ST', 'ML4M', and 'ML32M' stand for sentence-transformers/all-MiniLM-L6-v2~\cite{sentence_transformers_minilm}, minishlab/potion-base-4M~\cite{minishlab2024model2vec}, and minishlab/potion-retrieval-32M~\cite{minishlab2024model2vec}, respectively.}
 \label{tab:best_configs_selection}
-\resizebox{\columnwidth}{!}{%
+\begin{subtable}{\linewidth}
+\centering
+\caption{textClust and embClust}
+\label{tab:best_configs_selection_cluster}
+\scalebox{0.7}{%
 \begin{tabular}{lcccccc}
- & \multicolumn{3}{c}{Best AMI} & \multicolumn{3}{c}{Best Throughput} \\
- & FSD-SBERT & embClust & textClust & FSD-SBERT & embClust & textClust \\
-Adaptive Threshold & - & on & on & - & on & on \\
-Sigma & - & 1.4982 & 0.3512 & - & 0.9023 & 0.8177 \\
-Radius & - & - & - & - & - & - \\
-Min. Weight Heuristic & - & off & off & - & off & off \\
-Time Gap & - & - & - & - & - & - \\
-Min. Weight & - & 5.9549 & 0.3283 & - & 9.6353 & 2.7418 \\
-Decay Rate & - & 0.0088 & 0.0092 & - & 0.0083 & 0.0090 \\
-Thresh. Momentum & - & 0.1168 & 0.5580 & - & 0.5332 & 0.1719 \\
-Min. \#Microclusters & - & 1 & 3 & - & 1 & 11 \\
-Clean Interval & - & 300 & 353 & - & 389 & 69 \\
-Cluster Interval & - & 553 & 2463 & - & 2734 & 2552 \\
-Term Fading & - & - & off & - & - & on \\
-Emb. model & ST & ST & - & ML & ML & - \\
-Threshold & 0.5843 & - & - & 0.4212 & - & - \\
-Window Size & 76 & - & - & 60 & - & - \\
-Batch Size & 3 & - & - & 25 & - & - \\
-\end{tabular}%
+ & \multicolumn{2}{c}{Best AMI} & \multicolumn{2}{c}{Best Throughput} & \multicolumn{2}{c}{Best Trade-off} \\
+ & embClust & textClust & embClust & textClust & embClust & textClust \\
+Adaptive Threshold & on & on & on & on & on & on \\
+\quad $c$ & 1.4982 & 0.3512 & 0.9023 & 0.8177 & 0.8599 & 0.7140 \\
+\quad Radius & - & - & - & - & - & - \\
+Min. Weight Heuristic & off & off & off & off & on & on \\
+\quad Time Gap & - & - & - & - & 127.2644 & 21.2512 \\
+\quad Min. Weight & 5.9549 & 0.3283 & 9.6353 & 2.7418 & - & - \\
+Decay Rate & 0.0088 & 0.0092 & 0.0083 & 0.0090 & 0.0107 & 0.0100 \\
+Thresh. Momentum & 0.1168 & 0.5580 & 0.5332 & 0.1719 & 0.2671 & 0.0295 \\
+Min. \#Microclusters & 1 & 3 & 1 & 11 & 1 & 3 \\
+Clean Interval & 300 & 353 & 389 & 69 & 246 & 230 \\
+Cluster Interval & 553 & 2463 & 2734 & 2552 & 416 & 4647 \\
+Term Fading & - & off & - & on & - & on \\
+Emb. model & ST & - & ML4M & - & ML32M & - \\
+\end{tabular}
 }
+\end{subtable}
+\medskip
+\begin{subtable}{\linewidth}
+\centering
+\caption{FSD-SBERT}
+\label{tab:best_configs_selection_fsd_sbert}
+\scalebox{0.7}{%
+\begin{tabular}{lccc}
+ & Best AMI & Best Throughput & Best Trade-off \\
+ & FSD-SBERT & FSD-SBERT & FSD-SBERT \\
+Emb. model & ST & ML4M & ML32M \\
+Threshold & 0.5843 & 0.4212 & 0.6023 \\
+Window Size & 76 & 60 & 52 \\
+Batch Size & 3 & 25 & 16 \\
+\end{tabular}
+}
+\end{subtable}
 \end{table}
